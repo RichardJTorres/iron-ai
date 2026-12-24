@@ -15,32 +15,28 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    # All state (SQLite database, Strava token, uploads) lives here: mount a volume on it.
-    STRIDES_DATA_DIR=/data \
-    # The frontend is served from the same origin, so no cross-origin access is allowed.
+    # All state (SQLite database, uploads) lives here: mount a volume on it.
+    IRON_DATA_DIR=/data \
     CORS_ORIGINS="" \
     PORT=8000
 
 WORKDIR /app
 
-# Dependencies first, in their own layer, so a code change does not reinstall them.
 COPY pyproject.toml ./
 RUN python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml','rb'))['project']['dependencies']))" > /tmp/requirements.txt \
     && pip install -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt
 
-# The source tree stays in /app: migrations are found at /app/alembic relative to the package,
-# and the built frontend at /app/web/dist.
-COPY strides_ai/ ./strides_ai/
+COPY iron_ai/ ./iron_ai/
 COPY alembic/ ./alembic/
 COPY alembic.ini README.md ./
 RUN pip install --no-deps -e .
 COPY --from=web /web/dist ./web/dist
 
-RUN useradd --create-home --uid 1000 strides \
+RUN useradd --create-home --uid 1000 iron \
     && mkdir -p /data \
-    && chown strides:strides /data
-USER strides
+    && chown iron:iron /data
+USER iron
 VOLUME ["/data"]
 
 EXPOSE 8000
@@ -48,4 +44,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD python -c "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8000\")}/api/health', timeout=4)"
 
-CMD ["strides-ai-web"]
+CMD ["iron-ai-web"]

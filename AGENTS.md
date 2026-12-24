@@ -1,13 +1,13 @@
 # AGENTS.md
 
-Repository rules for AI coding agents working in Strides AI. For deep subsystem architecture notes, read [CLAUDE.md](CLAUDE.md).
+Repository rules for AI coding agents working in **Iron AI**. For subsystem architecture notes, read [CLAUDE.md](CLAUDE.md).
 
 ## Working Style
 
-- **Work from a queue.** Treat all work as a queue of todos. Append new tweaks or corrections to the queue rather than dropping in-flight work.
-- **Mistakes are instruction gaps.** Don't apologize — identify the gap in the instruction files or tests that allowed the mistake and fix it.
-- **YAGNI.** Don't overengineer or expand scope without permission. Match engineering depth to where the project sits.
-- **Fresh-eyes review.** Before finishing non-trivial changes, run a fresh-eyes review (minimal-context subagent on a fast/cheap model) to check for bugs, regressions, and documentation drift.
+- **Work from a queue.** Treat all work as a queue of todos. Append new tweaks or corrections rather than dropping in-flight work.
+- **Mistakes are instruction gaps.** Identify the gap in instructions or tests that allowed a mistake and fix it.
+- **YAGNI.** Keep changes focused and proportional to the problem.
+- **Fresh-eyes review.** Before finishing non-trivial changes, run a fresh-eyes review to check for bugs, regressions, and documentation drift.
 
 ## Commands & Style
 
@@ -19,17 +19,14 @@ Repository rules for AI coding agents working in Strides AI. For deep subsystem 
 
 ## Documentation Sync Rule
 
-**Documentation must stay in sync with code in the same commit/PR.** Whenever you add, remove, or change user-facing behavior, configuration, routes, or architecture, check every matching row below and update all affected files before finishing:
+Keep docs in sync with code in the same commit/PR:
 
 | Area changed | Docs to check and update |
 |---|---|
-| Env vars, defaults, startup checks (`strides_ai/config.py`, `api/deps.py`, `api/server.py`) | `.env.example`, `README.md` (Configuration), `CLAUDE.md` (Environment variables), `docs/getting-started.md` (if setup/provider related) |
-| Navigation, tabs, default route, UI pages or controls (`web/src/App.tsx`, `web/src/nav.ts`, `web/src/pages/**`) | `docs/tutorial.md`, `docs/getting-started.md` (if onboarding/settings), `README.md` (Features / Project layout), `CLAUDE.md` (Frontend) |
-| Calendar entry kinds, workout types, guardrails (`strides_ai/kinds.py`, `training_state.py`, `compliance.py`) | `CLAUDE.md`, `docs/tutorial.md`, `README.md` |
-| API routes, SSE sentinels, LLM tools, chat limits (`api/routers/**`, `lookup_tools.py`, `backends/**`, `budget.py`) | `CLAUDE.md`, `README.md` (if `CHAT_LIMITS` or user-facing behavior changed), `.env.example` |
-| Analysis metrics, gating, insights, progress (`analysis.py`, `decoupling.py`, `insights.py`, `progress.py`) | `CLAUDE.md`, `docs/getting-started.md`, `docs/tutorial.md` |
-| Docker, compose, VM deploy scripts (`Dockerfile`, `docker-compose.yml`, `deploy/**`) | `docs/deploy-gcp.md`, `README.md` (Docker), `CLAUDE.md` (Docker) |
+| Env vars, defaults, startup checks (`iron_ai/config.py`, `api/server.py`) | `.env.example`, `README.md`, `CLAUDE.md` |
+| Navigation, UI pages or controls (`web/src/App.tsx`, `web/src/nav.ts`, `web/src/pages/**`) | `README.md`, `CLAUDE.md` |
+| API routes, SSE sentinels, LLM tools, chat limits (`api/routers/**`, `lookup_tools.py`, `backends/**`, `budget.py`) | `CLAUDE.md`, `README.md`, `.env.example` |
+| Strength analytics, state, insights, HEVY sync (`hevy_sync.py`, `lifting/**`) | `CLAUDE.md`, `README.md` |
+| Docker & compose (`Dockerfile`, `docker-compose.yml`) | `README.md`, `CLAUDE.md` |
 
-### Automated checks
-
-`tests/test_docs_sync.py` runs as part of `make test` (and pre-commit / CI) to catch structural drift in env vars, `CHAT_LIMITS` keys, calendar kinds, navigation tabs, and local doc links. Prose accuracy (UI labels, defaults, behavior) is verified manually and during fresh-eyes review.
+`tests/test_docs_sync.py` runs as part of `make test` to catch structural drift in env vars, `CHAT_LIMITS` keys, navigation tabs, and local doc links.

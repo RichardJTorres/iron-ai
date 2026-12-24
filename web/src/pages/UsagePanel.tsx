@@ -24,14 +24,10 @@ interface UsagePayload {
 const RANGES = [7, 30, 90];
 
 const SOURCE_LABELS: Record<string, string> = {
-  chat: "Chat",
-  deep_dive: "Activity deep dive",
-  insights: "Training insights",
+  chat: "Coach chat",
+  deep_dive: "Workout deep dive",
+  insights: "Strength insights",
   memory_review: "Memory review",
-  nutrition: "Nutrition advice",
-  plan_generation: "Plan generation",
-  route_analysis: "Route analysis",
-  what_if: "What if",
 };
 
 /** An estimate: a dash when nothing could be priced, and a trailing "+" when only some could. */

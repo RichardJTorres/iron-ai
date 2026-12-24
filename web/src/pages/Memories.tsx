@@ -21,11 +21,11 @@ interface FlaggedMemory extends Memory {
   reason: string;
 }
 
-const CATEGORIES = ["goal", "race", "injury", "preference", "training", "other"] as const;
+const CATEGORIES = ["goal", "meet", "injury", "preference", "training", "other"] as const;
 
 const CATEGORY_LABELS: Record<string, string> = {
   goal: "Goal",
-  race: "Race",
+  meet: "Meet / Event",
   injury: "Injury",
   preference: "Preference",
   training: "Training",
@@ -34,7 +34,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 const CATEGORY_COLORS: Record<string, string> = {
   goal: "text-green-400 bg-green-500/10 border-green-500/20",
-  race: "text-blue-400 bg-blue-500/10 border-blue-500/20",
+  meet: "text-orange-400 bg-orange-500/10 border-orange-500/20",
   injury: "text-red-400 bg-red-500/10 border-red-500/20",
   preference: "text-purple-400 bg-purple-500/10 border-purple-500/20",
   training: "text-yellow-400 bg-yellow-500/10 border-yellow-500/20",
@@ -346,7 +346,7 @@ export default function Memories() {
                             </select>
                           </label>
                           <label>Topic
-                            <input value={editTopic} disabled={saving} onChange={(e) => setEditTopic(e.target.value)} maxLength={100} placeholder="e.g. running_intensity" className="block w-full bg-gray-800 rounded p-2 mt-1" />
+                            <input value={editTopic} disabled={saving} onChange={(e) => setEditTopic(e.target.value)} maxLength={100} placeholder="e.g. shoulder_niggle" className="block w-full bg-gray-800 rounded p-2 mt-1" />
                           </label>
                           <label>Effective from
                             <input type="date" value={editFrom} disabled={saving} onChange={(e) => setEditFrom(e.target.value)} className="block w-full bg-gray-800 rounded p-2 mt-1" />

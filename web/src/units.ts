@@ -1,4 +1,4 @@
-// Mirror of strides_ai/units.py — the single place the UI converts and labels measurements.
+// Mirror of iron_ai/units.py — the single place the UI converts and labels measurements.
 // Every API value is SI-based (meters, s/km, kg, ml); components never do their own math.
 // tests/fixtures/unit_cases.json is asserted against both implementations (web/units.test.mjs).
 

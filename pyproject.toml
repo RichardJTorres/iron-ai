@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "strides-ai"
+name = "iron-ai"
 version = "0.1.0"
-description = "Local Strava coaching app powered by Claude"
+description = "Self-hosted AI strength and weightlifting coach powered by HEVY"
 requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.27",
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-strides-ai-web = "strides_ai.api.server:main"
+iron-ai-web = "iron_ai.api.server:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pytest-mock>=3.12", "black>=24.0", "pre-commit>=3.0"]
@@ -33,4 +33,4 @@ line-length = 100
 target-version = ["py311"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["strides_ai"]
+packages = ["iron_ai"]

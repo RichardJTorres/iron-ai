@@ -56,12 +56,12 @@ export default function LoginGate({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-dvh bg-gray-950 text-gray-100 items-center justify-center px-6">
       {loadError ? (
-        <Notice tone="error">Could not reach the Strides AI server.</Notice>
+        <Notice tone="error">Could not reach the Iron AI server.</Notice>
       ) : !session ? (
         <LoadingState />
       ) : (
         <form onSubmit={submit} className="w-full max-w-xs space-y-4">
-          <h1 className="text-lg font-bold">Strides AI</h1>
+          <h1 className="text-lg font-bold text-orange-400">Iron AI</h1>
           <label className="block text-sm text-gray-400">
             Password
             <input

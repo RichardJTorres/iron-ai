@@ -12,7 +12,7 @@ from alembic import context
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # Import all models so they register with SQLModel.metadata
-import strides_ai.db  # noqa: F401, E402
+import iron_ai.db  # noqa: F401, E402
 from sqlmodel import SQLModel  # noqa: E402
 
 config = context.config
@@ -24,6 +24,11 @@ if config.config_file_name is not None:
         pass  # suppress if config file not present (programmatic use)
 
 target_metadata = SQLModel.metadata
+
+_current_url = config.get_main_option("sqlalchemy.url") or ""
+if not _current_url or _current_url.startswith("driver://"):
+    iron_ai.db.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{iron_ai.db.DB_PATH}")
 
 
 def run_migrations_offline() -> None:
